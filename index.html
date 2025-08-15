@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="currency-icon">💱</span>
+                    Currency Converter
+                </h1>
+                <p class="subtitle">Convert between major world currencies instantly</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="converter-card">
+                <div class="converter-form">
+                    <!-- Amount Input -->
+                    <div class="input-group">
+                        <label for="amount" class="input-label">Amount</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="number" 
+                                id="amount" 
+                                class="amount-input" 
+                                placeholder="Enter amount"
+                                min="0"
+                                step="0.01"
+                                value="100"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Currency Selection -->
+                    <div class="currency-row">
+                        <div class="currency-group">
+                            <label for="fromCurrency" class="input-label">From</label>
+                            <div class="select-wrapper">
+                                <select id="fromCurrency" class="currency-select">
+                                    <option value="USD">🇺🇸 USD - US Dollar</option>
+                                    <option value="EUR">🇪🇺 EUR - Euro</option>
+                                    <option value="GBP">🇬🇧 GBP - British Pound</option>
+                                    <option value="INR">🇮🇳 INR - Indian Rupee</option>
+                                    <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button class="swap-button" id="swapButton" title="Swap currencies">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                            </svg>
+                        </button>
+
+                        <div class="currency-group">
+                            <label for="toCurrency" class="input-label">To</label>
+                            <div class="select-wrapper">
+                                <select id="toCurrency" class="currency-select">
+                                    <option value="USD">🇺🇸 USD - US Dollar</option>
+                                    <option value="EUR">🇪🇺 EUR - Euro</option>
+                                    <option value="GBP">🇬🇧 GBP - British Pound</option>
+                                    <option value="INR" selected>🇮🇳 INR - Indian Rupee</option>
+                                    <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Convert Button -->
+                    <button class="convert-button" id="convertButton">
+                        <span class="button-text">Convert Currency</span>
+                        <div class="button-loader" id="buttonLoader"></div>
+                    </button>
+                </div>
+
+                <!-- Result Display -->
+                <div class="result-section" id="resultSection">
+                    <div class="result-card">
+                        <div class="result-header">
+                            <h3>Conversion Result</h3>
+                        </div>
+                        <div class="result-content">
+                            <div class="conversion-display">
+                                <div class="from-amount" id="fromAmount">100.00 USD</div>
+                                <div class="equals-sign">=</div>
+                                <div class="to-amount" id="toAmount">8,325.00 INR</div>
+                            </div>
+                            <div class="exchange-rate" id="exchangeRate">
+                                1 USD = 83.25 INR
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exchange Rates Table -->
+            <div class="rates-section">
+                <div class="rates-card">
+                    <div class="rates-header">
+                        <h3>Current Exchange Rates</h3>
+                        <p class="rates-subtitle">Base currency: USD</p>
+                    </div>
+                    <div class="rates-grid" id="ratesGrid">
+                        <!-- Rates will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Currency Converter. Exchange rates are for demonstration purposes only.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
